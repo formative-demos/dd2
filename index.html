@@ -77,6 +77,7 @@ body {
   color: var(--navy-deep); background: var(--gold); padding: 10px 28px; border-radius: 999px;
 }
 .tiles { margin-top: 72px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.tiles.three { grid-template-columns: repeat(3, 1fr); max-width: 1500px; }
 .tile { background: var(--navy-deep); border-top: 8px solid var(--gold); border-radius: 16px; padding: 36px 32px; font-size: 32px; font-weight: 700; }
 
 /* Comparison slides */
@@ -195,6 +196,37 @@ body {
 .lb button:hover { background: rgba(255, 255, 255, 0.2); }
 .lb svg { width: 18px; height: 18px; fill: currentColor; }
 
+
+/* Section dividers */
+.section { background: var(--navy-deep); }
+.section .kicker { font-size: 32px; font-weight: 700; letter-spacing: 4px; color: var(--gold); margin: 0 0 28px; }
+.section h1 { font-size: 104px; }
+.section .pill { background: var(--blue-soft); }
+
+/* Feature slides: one recording with short steps beside it */
+.feature { padding: 88px 128px; display: flex; flex-direction: column; }
+.eyebrow { margin: 0 0 12px; font-size: 24px; font-weight: 700; letter-spacing: 3px; color: var(--blue); }
+.fhead { display: flex; align-items: center; gap: 32px; margin-bottom: 40px; }
+.feature h2 { margin: 0; flex: 1; font-size: 60px; font-weight: 700; line-height: 1.1; color: var(--navy-deep); text-wrap: balance; }
+.frow { display: flex; gap: 56px; align-items: flex-start; }
+.side { width: 508px; flex: none; display: flex; flex-direction: column; gap: 28px; }
+.lead { margin: 0; font-size: 32px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.steps { margin: 0; padding-left: 36px; font-size: 28px; line-height: 1.4; color: var(--ink); }
+.steps li { margin-bottom: 14px; }
+.body { margin: 0; font-size: 26px; line-height: 1.4; color: var(--ink-weak); }
+.note { margin: 0; font-size: 24px; line-height: 1.4; color: var(--ink); background: var(--blue-soft); padding: 16px 20px; border-radius: 12px; }
+.frame.big { width: 1100px; height: 645px; flex: none; }
+.frame.wide { width: 1664px; height: 352px; margin-bottom: 40px; }
+.pairs { border-collapse: collapse; font-size: 28px; color: var(--ink); }
+.pairs th { text-align: left; font-weight: 700; color: var(--navy-deep); padding: 0 32px 14px 0; border-bottom: 2px solid var(--line); }
+.pairs td { padding: 14px 32px 14px 0; border-bottom: 1px solid var(--line); }
+.pairs.full { width: 1664px; }
+.side .pairs { font-size: 24px; }
+.side .pairs th, .side .pairs td { padding-right: 20px; }
+.ok { color: #194e28; font-weight: 700; }
+.no { color: #a3161a; font-weight: 700; }
+.placeholder { margin-top: 64px; align-self: flex-start; font-size: 32px; font-weight: 600; color: var(--on-dark-weak); border: 3px dashed rgba(204, 223, 255, 0.5); border-radius: 20px; padding: 40px 56px; }
+
 @media (prefers-reduced-motion: no-preference) {
   .slide.enter .rise { animation: rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 110ms); }
 }
@@ -236,7 +268,101 @@ body {
 
   const SLIDES = [
     { id: 'cover', kind: 'cover',
-      notes: 'Thanks for the time today. Everything I’m about to show is built and running, but it’s an early preview, not released yet.\n\nEach slide is one SC READY math item type. Left: the real SC READY practice item in DRC INSIGHT. Middle: the same kind of question as a student answers it in Formative. Right: how a teacher builds it in Formative.' },
+      notes: 'Three parts today. First, math tools that are already live in Formative and easy to miss. Second, anti-cheat. Third, the early preview that makes Formative look and work more like SC READY.' },
+    { id: 'live', kind: 'section', kicker: 'SECTION 1', title: 'Live in Formative today in case you missed it!',
+      sub: 'Math tools your teachers can use this week, all recorded in Formative',
+      notes: 'Everything in this section is released and in every teacher’s account today.' },
+    { id: 'equiv-setting', kind: 'feature', eyebrow: 'ALLOW EQUIVALENCIES · TEACHER VIEW', title: 'Turn it on in the question’s settings',
+      video: 'equiv-setting',
+      alt: 'Recording of a teacher opening a Numeric question’s settings, turning on Allow equivalencies and choosing Algebraic',
+      lead: 'One switch on a Numeric question.',
+      steps: ['Open the question’s <b>Settings</b>.', 'Turn on <b>Allow equivalencies</b>.', 'Pick <b>Basic partial match</b> for numbers and units, or <b>Algebraic</b> for expressions and equations.'],
+      note: 'It is set per question and starts off, so turn it on for each one.',
+      notes: 'The correct answer here is x squared plus 2x plus 1. Basic partial match covers trailing zeros and unit names. Algebraic compares the math itself.' },
+    { id: 'equiv-student', kind: 'feature', eyebrow: 'ALLOW EQUIVALENCIES · STUDENT VIEW', title: 'Students answer in their own form',
+      video: 'equiv-student',
+      alt: 'Recording of a student typing 1 + 2x + x squared, then y = 1 + 2x, then 3.0 cm into three Numeric questions',
+      lead: 'Three questions, each answered differently from the key.',
+      steps: ['An expression, with the terms in another order.', 'An equation, rearranged on one side.', 'A measurement, with a trailing zero.'],
+      body: 'Students type math with the built-in keyboard. No special syntax.',
+      notes: 'The student types 1 + 2x + x squared, then y = 1 + 2x, then 3.0 cm. None of these match the answer key character for character.' },
+    { id: 'equiv-result', kind: 'result', eyebrow: 'ALLOW EQUIVALENCIES · RESULT', title: 'All three scored correct, with no regrading',
+      image: 'equiv-result.png',
+      alt: 'Responses view showing 100 percent, with questions 1, 2 and 3 all marked correct',
+      head: ['Answer key', 'Student typed', 'Setting', 'Scored'],
+      rows: [['x² + 2x + 1', '1 + 2x + x²', 'Algebraic', 'ok'], ['y = 2x + 1', 'y = 1 + 2x', 'Algebraic', 'ok'], ['3 cm', '3.0 cm', 'Basic partial match', 'ok']],
+      notes: 'This is the Responses view right after the recording. Be straight about the limit: an equation moved across the equals sign, such as y = 2x + 4 written as -2x + y = 4, has not been tested yet. If it is not accepted, add it as a second correct answer.' },
+    { id: 'numeric-exact', kind: 'feature', eyebrow: 'NUMERIC ANSWER TYPES · EXACT', title: 'Exact: one right number',
+      video: 'numeric-exact',
+      alt: 'Recording of a teacher opening a Numeric question with the answer 5 and the answer type list: Exact, Range, Tolerance and Percentage tolerance',
+      lead: 'Solve 3x + 4 = 19.',
+      steps: ['Type the correct answer: <b>5</b>.', 'Leave the answer type on <b>Exact</b>, the default.'],
+      note: 'The list beside the answer has four types: Exact, Range, Tolerance and Percentage tolerance.',
+      notes: 'Exact is what most teachers already use. The next three slides are the other answer types in that same list.' },
+    { id: 'numeric-range', kind: 'feature', eyebrow: 'NUMERIC ANSWER TYPES · RANGE', title: 'Range: any answer between two numbers',
+      video: 'numeric-range',
+      alt: 'Recording of a teacher choosing Range and typing 4.4 to 4.5 as the correct answer to estimate the square root of 20',
+      lead: 'Estimate √20 to one decimal place.',
+      steps: ['Choose <b>Range</b>.', 'Type the lowest and highest answers: <b>4.4</b> to <b>4.5</b>.'],
+      head: ['Student types', 'Scored'], rows: [['4.47', 'ok'], ['4.6', 'no']],
+      notes: 'Both ends count. Good for estimates and measurements.' },
+    { id: 'numeric-tolerance', kind: 'feature', eyebrow: 'NUMERIC ANSWER TYPES · TOLERANCE', title: 'Tolerance: within a set amount',
+      video: 'numeric-tolerance',
+      alt: 'Recording of a teacher choosing Tolerance and typing 50.27 plus or minus 0.1 for the area of a circle with radius 4',
+      lead: 'Area of a circle with a radius of 4 cm, using 3.14 or π.',
+      steps: ['Choose <b>Tolerance</b>.', 'Type the answer, <b>50.27</b>, and how far off is still right: <b>± 0.1</b>.'],
+      head: ['Student types', 'Scored'], rows: [['50.24 (used 3.14)', 'ok'], ['50.5', 'no']],
+      notes: 'Students who use 3.14 and students who use the π key both get credit, without the teacher listing every rounding.' },
+    { id: 'numeric-percent', kind: 'feature', eyebrow: 'NUMERIC ANSWER TYPES · PERCENTAGE TOLERANCE', title: 'Percentage tolerance: within a percent',
+      video: 'numeric-percent',
+      alt: 'Recording of a teacher choosing Percentage tolerance and typing 2499 plus or minus 5 percent for estimating 49 times 51',
+      lead: 'Estimate 49 × 51.',
+      steps: ['Choose <b>Percentage tolerance</b>.', 'Type the answer, <b>2499</b>, and the percent: <b>± 5%</b>.'],
+      head: ['Student types', 'Scored'], rows: [['2500', 'ok'], ['2700', 'no']],
+      notes: '5 percent of 2,499 is about 125, so anything from about 2,374 to 2,624 counts. Handy when the size of the answer changes from question to question.' },
+    { id: 'numeric-student', kind: 'feature', eyebrow: 'NUMERIC ANSWER TYPES · STUDENT VIEW', title: 'Every answer is scored as students go',
+      video: 'numeric-student',
+      alt: 'Recording of the student preview: 5, 4.47, 50.24 and 2500 are typed into the four questions and each shows 1 out of 1',
+      lead: 'None of these match the key exactly, and all four score.',
+      head: ['Type', 'Student typed', 'Scored'],
+      rows: [['Exact', '5', 'ok'], ['Range', '4.47', 'ok'], ['Tolerance', '50.24', 'ok'], ['Percentage', '2500', 'ok']],
+      body: 'Recorded in the student preview. Answers outside the limits, like 4.6, 50.5 or 2700, score 0.',
+      notes: 'The green 1 out of 1 is the automatic score. Teachers don’t regrade any of these.' },
+    { id: 'number-line', kind: 'feature', eyebrow: 'NUMBER LINE', title: 'Graph an inequality in two clicks',
+      video: 'inequality-numberline',
+      alt: 'Recording of a point placed at 2 on a number line, then the Right arrow switch turning it into a ray pointing right',
+      lead: 'Graph x ≥ 2.',
+      steps: ['Click the line to place a point at 2.', 'Turn on <b>Right arrow</b> to make it a ray.'],
+      body: 'The recording shows a teacher setting the answer key. Teachers also control which tick labels students see.',
+      notes: 'This is the answer key being set. Students answer on the same number line. Two-ended intervals such as -1 ≤ x < 3 have not been checked yet, so do not promise them.' },
+    { id: 'calculator', kind: 'feature', eyebrow: 'CALCULATORS', title: 'The graphing calculator sits beside the question',
+      video: 'calculator',
+      alt: 'Recording of the graphing calculator plotting y = 2x + 1 and y = -x + 4 with the question shown beside it',
+      lead: 'Released October 2026. No embed needed.',
+      steps: ['Type an equation. The line draws as you type.', 'Add a second equation.', 'Key points, including the intersection, are marked.'],
+      body: 'The question stays visible on the right, and the calculator stays open between questions.',
+      notes: 'Basic and scientific calculators are also built in. Teachers choose the calculator type when assigning.' },
+    { id: 'graph-content', kind: 'feature', eyebrow: 'GRAPHS AS CONTENT', title: 'Build a graph and put questions beside it',
+      video: 'graph-content',
+      alt: 'Recording of a teacher adding a graph: two points make the line y = 2x − 3, Dashed line and Shading are turned on, then Add as content puts it in the activity',
+      lead: 'Show y > 2x − 3, then ask about it.',
+      steps: ['Add an <b>Image</b> and choose <b>Add a graph</b>.', 'Click two points to draw the line.', 'Turn on <b>Dashed line</b> and <b>Shading</b>.', 'Select <b>Add as content</b>.'],
+      body: 'Then add questions beside the graph, like “Which inequality does the graph show?”',
+      notes: 'Teachers can stack several graphs on one, and pick linear and other graph types. Students see the finished graph, not the editor.' },
+    { id: 'show-work', kind: 'feature', eyebrow: 'SHOW YOUR WORK', title: 'A ruler and protractor for every drawing',
+      video: 'ruler-protractor',
+      alt: 'Recording of a student opening Show your work, drawing a triangle, lining the ruler up with its base at 5 inches, placing the protractor on a corner at 60 degrees and typing 60',
+      lead: 'Measure a triangle the student drew.',
+      steps: ['Open <b>Show your work</b> and draw a triangle.', 'Drag the <b>Ruler</b> to the base: 5 inches.', 'Drag the <b>Protractor</b> to a corner: 60°.', 'Type the answer beside the drawing.'],
+      body: 'The ruler shows inches and centimeters. A number line tool sits in the same menu.',
+      notes: 'Recorded in the student preview. The ruler and protractor are tools for measuring; only the student’s drawing is saved with the answer.' },
+    { id: 'anti-cheat', kind: 'section', kicker: 'SECTION 2', title: 'Anti-cheat',
+      placeholder: 'Placeholder: slides coming soon',
+      notes: 'Placeholder for the anti-cheat section.' },
+    { id: 'state-test', kind: 'section', kicker: 'SECTION 3', title: 'Creating a more state-test like experience',
+      sub: 'What students see on SC READY, side by side with what they’ll practice on in Formative',
+      pill: 'Early preview',
+      notes: 'Everything in this section is built and running, but it’s an early preview, not released yet.' },
     { id: 'segments', title: 'Line segments on a coordinate plane',
       clips: { drc: 'graphing-segments-drc', student: 'plane-student', teacher: 'plane-teacher' },
       alts: {
@@ -317,9 +443,40 @@ body {
     if (s.kind === 'cover') {
       return '<div class="slide dark">' +
         '<div class="bar rise"></div>' +
-        '<h1 class="rise" style="--i:1">Creating a more state-test like experience of Formative.</h1>' +
-        '<p class="sub rise" style="--i:2">What students see on test day, side by side with what they’ll practice on</p>' +
-        '<p class="pill rise" style="--i:3">Early preview for Dorchester</p></div>';
+        '<h1 class="rise" style="--i:1">Formative for Dorchester</h1>' +
+        '<div class="tiles three rise" style="--i:2">' +
+        '<div class="tile">1 · Live in Formative today</div>' +
+        '<div class="tile">2 · Anti-cheat</div>' +
+        '<div class="tile">3 · A more state-test like experience</div></div></div>';
+    }
+    if (s.kind === 'section') {
+      return '<div class="slide dark section"><p class="kicker rise">' + s.kicker + '</p>' +
+        '<h1 class="rise" style="--i:1">' + s.title + '</h1>' +
+        (s.sub ? '<p class="sub rise" style="--i:2">' + s.sub + '</p>' : '') +
+        (s.pill ? '<p class="pill rise" style="--i:3">' + s.pill + '</p>' : '') +
+        (s.placeholder ? '<p class="placeholder rise" style="--i:2">' + s.placeholder + '</p>' : '') + '</div>';
+    }
+    if (s.kind === 'feature' || s.kind === 'result') {
+      const table = s.rows ? '<table class="pairs' + (s.kind === 'result' ? ' full' : '') + '"><thead><tr>' +
+        s.head.map(h => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' +
+        s.rows.map(r => '<tr>' + r.map((c, j) => j === r.length - 1
+          ? '<td class="' + c + '">' + (c === 'ok' ? 'Correct' : 'Incorrect') + '</td>'
+          : '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table>' : '';
+      const media = s.video
+        ? '<video src="media/' + s.video + '.mp4" poster="media/' + s.video + '.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>'
+        : '<img src="media/' + s.image + '" alt="">';
+      const frame = '<button type="button" class="frame ' + (s.kind === 'result' ? 'wide' : 'big') + ' rise" style="--i:2" data-alt="' + esc(s.alt) + '" aria-label="Enlarge: ' + esc(s.alt) + '">' +
+        media + '<span class="enlarge">' + ICON_EXPAND + '</span></button>';
+      const head = '<p class="eyebrow rise">' + s.eyebrow + '</p><div class="fhead rise"><h2>' + s.title + '</h2>' +
+        (s.video ? '<button type="button" class="playall" aria-pressed="false">' + ICON_PLAY + '<span>Play</span></button>' : '') + '</div>';
+      if (s.kind === 'result') return '<div class="slide feature">' + head + frame + table + '</div>';
+      const side = '<div class="side rise" style="--i:1">' +
+        (s.lead ? '<p class="lead">' + s.lead + '</p>' : '') +
+        (s.steps ? '<ol class="steps">' + s.steps.map(x => '<li>' + x + '</li>').join('') + '</ol>' : '') +
+        table +
+        (s.body ? '<p class="body">' + s.body + '</p>' : '') +
+        (s.note ? '<p class="note">' + s.note + '</p>' : '') + '</div>';
+      return '<div class="slide feature">' + head + '<div class="frow">' + side + frame + '</div></div>';
     }
     if (s.kind === 'closing') {
       return '<div class="slide dark"><div class="bar rise"></div>' +
@@ -365,7 +522,8 @@ body {
     const b = fit.querySelector('.playall');
     if (!b) return;
     b.setAttribute('aria-pressed', String(on));
-    b.innerHTML = (on ? ICON_PAUSE : ICON_PLAY) + '<span>' + (on ? 'Pause all' : 'Play all') + '</span>';
+    const one = videos().length === 1;
+    b.innerHTML = (on ? ICON_PAUSE : ICON_PLAY) + '<span>' + (on ? (one ? 'Pause' : 'Pause all') : (one ? 'Play' : 'Play all')) + '</span>';
   }
 
   function playAll() {
@@ -400,15 +558,20 @@ body {
     const s = SLIDES[index];
     const k = frame.dataset.who;
     const src = frame.querySelector('video');
-    let [brand, who] = WHO[k];
-    if (k === 'drc' && s.test) { brand = s.test[0]; who = s.test[1]; }
-    lbTitle.innerHTML = esc(s.title) + ' · ' + brand + (who ? ' <span>' + who + '</span>' : '');
+    const alt = frame.dataset.alt || s.alts[k];
+    if (k) {
+      let [brand, who] = WHO[k];
+      if (k === 'drc' && s.test) { brand = s.test[0]; who = s.test[1]; }
+      lbTitle.innerHTML = esc(s.title) + ' · ' + brand + (who ? ' <span>' + who + '</span>' : '');
+    } else {
+      lbTitle.textContent = s.title;
+    }
     lastFocus = frame;
     if (!src) {
       lbVideo.hidden = true;
       lbImg.hidden = false;
       lbImg.src = frame.querySelector('img').src;
-      lbImg.alt = s.alts[k];
+      lbImg.alt = alt;
       lb.hidden = false;
       document.getElementById('lbClose').focus();
       return;
@@ -417,7 +580,7 @@ body {
     lbImg.hidden = true;
     lbVideo.src = src.currentSrc || src.src;
     lbVideo.poster = src.poster;
-    lbVideo.setAttribute('aria-label', s.alts[k]);
+    lbVideo.setAttribute('aria-label', alt);
     const t = src.currentTime;
     lb.hidden = false;
     lbVideo.addEventListener('loadedmetadata', function once() {
