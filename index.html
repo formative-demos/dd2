@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Dorchester State Test Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: a fixed 1920x1080 slide scaled to fit the window, letterboxed on a dark stage; one slide shows at a time. */
+:root {
+  --stage: #0d1b38;
+  --navy: #144494;
+  --navy-deep: #122a59;
+  --blue: #0d64f2;
+  --blue-soft: #e6f0ff;
+  --paper: #f7faff;
+  --card: #ffffff;
+  --ink: #1d1d1d;
+  --ink-weak: #5b5a61;
+  --line: #c9cbce;
+  --test-line: #8d8d96;
+  --gold: #ffb200;
+  --on-dark: #ffffff;
+  --on-dark-weak: #ccdfff;
+  --scrim: rgba(6, 14, 32, 0.88);
+  --font: 'Open Sans', 'Segoe UI', Arial, sans-serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body {
+  background: var(--stage);
+  color: var(--ink);
+  font-family: var(--font);
+  overflow: hidden;
+}
+.app {
+  position: fixed;
+  inset: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: max(16px, env(safe-area-inset-top, 0px)) calc(72px + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  place-items: center;
+}
+.app.full { padding: 0; }
+.fit { position: relative; }
+.slide {
+  position: absolute;
+  top: 0; left: 0;
+  width: 1920px; height: 1080px;
+  box-sizing: border-box;
+  transform-origin: 0 0;
+  background: var(--paper);
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+.app.full .slide { border-radius: 0; box-shadow: none; }
+
+/* Cover and closing */
+.dark {
+  background: var(--navy);
+  color: var(--on-dark);
+  padding: 128px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.dark .bar { width: 120px; height: 12px; border-radius: 6px; background: var(--gold); margin-bottom: 48px; }
+.dark h1 { margin: 0; font-size: 112px; font-weight: 800; line-height: 1.05; max-width: 1560px; text-wrap: balance; }
+.dark .sub { margin: 40px 0 0; font-size: 40px; color: var(--on-dark-weak); max-width: 1300px; }
+.dark .pill {
+  align-self: flex-start; margin-top: 64px; font-size: 28px; font-weight: 700;
+  color: var(--navy-deep); background: var(--gold); padding: 10px 28px; border-radius: 999px;
+}
+.tiles { margin-top: 72px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.tile { background: var(--navy-deep); border-top: 8px solid var(--gold); border-radius: 16px; padding: 36px 32px; font-size: 32px; font-weight: 700; }
+
+/* Comparison slides */
+.compare { padding: 64px 40px; display: flex; flex-direction: column; justify-content: center; }
+.head { padding: 0 16px; display: flex; align-items: center; gap: 32px; }
+.num { font-size: 32px; font-weight: 700; color: var(--blue); white-space: nowrap; }
+.compare h2 { margin: 0; font-size: 72px; font-weight: 700; color: var(--navy-deep); flex: 1; }
+.playall {
+  font: 700 28px/1 var(--font);
+  display: inline-flex; align-items: center; gap: 14px;
+  padding: 18px 32px 18px 26px;
+  border: 0; border-radius: 999px;
+  background: var(--blue); color: var(--on-dark);
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(13, 100, 242, 0.25);
+}
+.playall:hover { background: var(--navy); }
+.playall svg { width: 28px; height: 28px; fill: currentColor; }
+.cols { margin-top: 64px; display: grid; grid-template-columns: repeat(3, 600px); gap: 20px; }
+.col { display: flex; flex-direction: column; gap: 20px; }
+.tag { display: flex; align-items: center; gap: 14px; font-size: 30px; }
+.tag .dot { width: 20px; height: 20px; border-radius: 10px; background: var(--ink-weak); }
+.tag .dot.fm { background: var(--blue); }
+.tag b { font-weight: 700; }
+.tag span { color: var(--ink-weak); }
+.frame {
+  position: relative;
+  width: 600px; height: 430px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(20, 68, 148, 0.12);
+  cursor: zoom-in;
+  padding: 0;
+  display: block;
+}
+.frame.test { border-color: var(--test-line); }
+.frame video, .frame img { width: 100%; height: 100%; object-fit: contain; display: block; background: var(--card); }
+.frame .enlarge {
+  position: absolute; top: 14px; right: 14px;
+  width: 56px; height: 56px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: rgba(18, 42, 89, 0.78); color: var(--on-dark);
+  opacity: 0.85;
+  transition: opacity 150ms, transform 150ms;
+  pointer-events: none;
+}
+.frame:hover .enlarge, .frame:focus-visible .enlarge { opacity: 1; transform: scale(1.06); }
+.frame .enlarge svg { width: 30px; height: 30px; fill: currentColor; }
+.frame:focus-visible { outline: 4px solid var(--gold); outline-offset: 4px; }
+
+/* Controls under the slide */
+.controls {
+  position: fixed; left: 0; right: 0;
+  bottom: env(safe-area-inset-bottom, 0px);
+  height: 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  color: var(--on-dark-weak); font: 600 14px var(--font);
+  transition: opacity 200ms;
+}
+.app.full ~ .controls { opacity: 0; }
+.app.full ~ .controls:hover { opacity: 1; }
+.controls button {
+  font: 600 14px var(--font); color: var(--on-dark);
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px; padding: 9px 14px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.controls button:hover { background: rgba(255, 255, 255, 0.16); }
+.controls button:disabled { opacity: 0.35; cursor: default; }
+.controls button:focus-visible, .lb button:focus-visible, .playall:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.controls svg { width: 18px; height: 18px; fill: currentColor; }
+.count { min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+.hint { opacity: 0.6; margin-left: 8px; }
+@media (max-width: 720px) { .hint { display: none; } }
+
+/* Speaker notes */
+.notes {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  width: min(880px, calc(100% - 32px));
+  max-height: 40vh; overflow: auto;
+  background: var(--navy-deep); color: var(--on-dark);
+  border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 14px;
+  padding: 18px 22px; font-size: 16px; line-height: 1.55;
+  white-space: pre-line;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Enlarged video */
+.lb {
+  position: fixed; inset: 0; z-index: 20;
+  background: var(--scrim);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  padding: max(24px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.lb-top { width: min(1600px, 100%); display: flex; align-items: center; gap: 12px; color: var(--on-dark); font: 700 20px var(--font); }
+.lb-top .lb-title { flex: 1; min-width: 0; }
+.lb-top .lb-title span { font-weight: 400; color: var(--on-dark-weak); }
+.lb video, .lb img {
+  width: min(1600px, 100%); max-height: calc(100% - 80px);
+  background: var(--card); border-radius: 12px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+}
+.lb button {
+  font: 600 15px var(--font); color: var(--on-dark);
+  background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px; padding: 9px 14px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.lb button:hover { background: rgba(255, 255, 255, 0.2); }
+.lb svg { width: 18px; height: 18px; fill: currentColor; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .slide.enter .rise { animation: rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<div class="app" id="app"><div class="fit" id="fit"></div></div>
+
+<div class="controls" role="toolbar" aria-label="Presentation controls">
+  <button type="button" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg></button>
+  <span class="count" id="count" aria-live="polite">1 / 10</span>
+  <button type="button" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg></button>
+  <button type="button" id="fsBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>Full screen</button>
+  <span class="hint">Arrows to move · P plays all · Click a video to enlarge</span>
+</div>
+
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <div class="lb-top">
+    <div class="lb-title" id="lbTitle"></div>
+    <button type="button" id="lbClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg>Close</button>
+  </div>
+  <video id="lbVideo" controls loop muted playsinline></video>
+  <img id="lbImg" alt="" hidden>
+</div>
+
+<script>
+(function () {
+  const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+  const ICON_EXPAND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>';
+
+  const WHO = {
+    drc: ['SC READY', '', false],
+    student: ['Formative', 'Student', true],
+    teacher: ['Formative', 'Teacher', true],
+  };
+
+  const SLIDES = [
+    { id: 'cover', kind: 'cover',
+      notes: 'Thanks for the time today. Everything I’m about to show is built and running, but it’s an early preview, not released yet.\n\nEach slide is one SC READY math item type. Left: the real SC READY practice item in DRC INSIGHT. Middle: the same kind of question as a student answers it in Formative. Right: how a teacher builds it in Formative.' },
+    { id: 'segments', title: 'Line segments on a coordinate plane',
+      clips: { drc: 'graphing-segments-drc', student: 'plane-student', teacher: 'plane-teacher' },
+      alts: {
+        drc: 'SC READY practice item in DRC INSIGHT: a student draws the last two sides of a rectangle with the line segment tool',
+        student: 'A student in Formative draws the missing sides of rectangle ABCD as two segments, then uses undo and redo',
+        teacher: 'A teacher in Formative adds the given sides AB and AD that students can’t move, then sets the two answer segments' },
+      notes: 'Same task as SC READY: draw the other two sides of the rectangle.\n\nStudent: picks Segment 1 or Segment 2, clicks two points for each. Undo, redo and Clear all are right there, like DRC’s toolbar.\n\nTeacher: adds the starting sides under “Shown to students.” Students see them but can’t move or delete them, and they aren’t scored. Then the teacher draws the answer segments. Points, segments, rays, lines and polygons are all options.' },
+    { id: 'numberline', title: 'Several points on one number line',
+      clips: { drc: 'number-line-drc', student: 'number-line-student', teacher: 'number-line-teacher' },
+      alts: {
+        drc: 'SC READY practice item in DRC INSIGHT: a student plots 7/100 on a number line with the closed point tool',
+        student: 'A student in Formative places three points on one number line and makes one of them an open point',
+        teacher: 'A teacher in Formative sets the correct points and the most points a student can place' },
+      notes: 'SC READY’s number line has closed points, open points and rays on its toolbar. Before this, a Formative number line took one point. Now students can place as many as the question needs on the same line.\n\nStudent: click to place a point, click it again to make it open, click once more to remove it.\n\nTeacher: places the correct points and sets the most points a student can place.' },
+    { id: 'dotplot', title: 'Dot plots',
+      clips: { drc: 'dot-plot-drc', student: 'dot-plot-student', teacher: 'dot-plot-teacher' },
+      alts: {
+        drc: 'SC READY practice item in DRC INSIGHT: a student builds a dot plot by adding dots above numbers',
+        student: 'A student in Formative makes a dot plot of leaf lengths by clicking above each value',
+        teacher: 'A teacher in Formative sets the number line’s range and step, then clicks to add the correct marks' },
+      notes: 'Student: click above a number to add an X, click an X to remove it. Fractions work as labels.\n\nTeacher: sets the start, end and step of the line, adds titles, then clicks to place the correct marks.' },
+    { id: 'bargraph', title: 'Bar graphs',
+      clips: { drc: 'bar-graph-drc', student: 'bar-graph-student', teacher: 'bar-graph-teacher' },
+      alts: {
+        drc: 'SC READY practice item in DRC INSIGHT: a student sets bar heights on a bar graph',
+        student: 'A student in Formative finishes a favorite-pets bar graph by dragging the cats, fish and birds bars',
+        teacher: 'A teacher in Formative names the categories, sets each correct value and marks the dogs bar as given' },
+      notes: 'A new question type in Formative.\n\nStudent: click or drag a bar to its height. The striped bar is given by the teacher, so it can’t be changed.\n\nTeacher: adds categories, types or drags the correct value for each, and turns on Given for any bar students should start with. Scale, labels and snap step are set right there.' },
+    { id: 'histogram', title: 'Histograms',
+      clips: { drc: 'histogram-drc', student: 'histogram-student', teacher: 'histogram-teacher' },
+      alts: {
+        drc: 'SC READY practice item in DRC INSIGHT: a student sets bar heights on a histogram',
+        student: 'A student in Formative finishes a minutes-read histogram with touching bars for each range',
+        teacher: 'A teacher in Formative sets the ranges and the correct value for each bar of a histogram' },
+      notes: 'Same builder as the bar graph, but the bars touch and each one is a range, like SC READY’s histograms.\n\nStudent: click or drag each bar to its height.\n\nTeacher: names each range, sets its correct value, and picks the scale.' },
+    { id: 'fractions', title: 'Fraction models',
+      clips: { drc: 'fraction-model-scready', student: 'fraction-model-student', teacher: 'fraction-model-teacher' },
+      alts: {
+        drc: 'SC READY grades 3 to 5 practice item in DRC INSIGHT: a student clicks rectangles to shade 6/8 of a bar',
+        student: 'A student in Formative splits a circle into 4 parts and shades 3 to show 3/4, then uses undo',
+        teacher: 'A teacher in Formative sets the starting parts and the correct shading for a fraction model' },
+      notes: 'SC READY’s grades 3 to 5 practice test has this: shade the model to show a fraction.\n\nStudent: uses Fewer parts and More parts to split the shape, then clicks parts to shade them. Undo and Reset are right there. A teacher can also start the model already split, like SC READY’s bar of eighths.\n\nTeacher: picks circles or bars, sets the starting parts, and shades the correct answer. Only how many parts are shaded is scored, so any 6 of 8 counts.' },
+    { id: 'keyboard', title: 'Grade-level math keyboard',
+      images: { drc: 'keyboard-scready', student: 'keyboard-sc-student', teacher: 'keyboard-sc-teacher' },
+      alts: {
+        drc: 'The SC READY grades 6 to 8 math keypad in DRC INSIGHT, with numbers, a negative key, the letter r, operations, comparison symbols, fractions, exponents and parentheses',
+        student: 'A student in Formative types r + 6 ≥ 22 on the SC READY grade 6 to 8 keyboard, with the r key taken from the answer key',
+        teacher: 'A teacher in Formative turns on the South Carolina state test numeric keyboard and picks Grade 8: numbers and symbols' },
+      notes: 'Left is the keypad SC READY students use in grades 6 to 8 (from SC READY’s Online Tools Training).\n\nFormative now has the same keyboard, key for key and in the same places, on Numeric questions and math blanks. Students can only type what the keys allow.\n\nTeacher: one switch, “South Carolina state test numeric keyboard,” and a Version list by grade (numbers only, or numbers and symbols). Grades 3 to 5 get SC READY’s younger keypad (× instead of •, no negative key). Letter keys like r or x come from the answer key automatically.' },
+    { id: 'closing', kind: 'closing',
+      notes: 'Good place to ask: which item types trip up your students the most on SC READY, and which of these would you want first?' },
+  ];
+  const COMPARE = SLIDES.filter(s => s.clips || s.images);
+
+  const app = document.getElementById('app');
+  const fit = document.getElementById('fit');
+  const countEl = document.getElementById('count');
+  const lb = document.getElementById('lb');
+  const lbVideo = document.getElementById('lbVideo');
+  const lbTitle = document.getElementById('lbTitle');
+  const lbImg = document.getElementById('lbImg');
+  let index = 0;
+  let lastFocus = null;
+
+  function esc(s) { return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+  function render(s) {
+    if (s.kind === 'cover') {
+      return '<div class="slide dark">' +
+        '<div class="bar rise"></div>' +
+        '<h1 class="rise" style="--i:1">Creating a more state-test like experience of Formative.</h1>' +
+        '<p class="sub rise" style="--i:2">What students see on test day, side by side with what they’ll practice on</p>' +
+        '<p class="pill rise" style="--i:3">Early preview for Dorchester</p></div>';
+    }
+    if (s.kind === 'closing') {
+      return '<div class="slide dark"><div class="bar rise"></div>' +
+        '<h1 class="rise" style="--i:1">What would help your students most?</h1>' +
+        '<p class="sub rise" style="--i:2">Which item types trip them up on test day, and which of these should come first</p></div>';
+    }
+    const n = COMPARE.indexOf(s) + 1;
+    const cols = ['drc', 'student', 'teacher'].map((k, i) => {
+      const [brand0, who0, fm] = WHO[k];
+      const brand = k === 'drc' && s.test ? s.test[0] : brand0;
+      const who = k === 'drc' && s.test ? s.test[1] : who0;
+      const media = s.clips
+        ? '<video src="media/' + s.clips[k] + '.mp4" poster="media/' + s.clips[k] + '.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>'
+        : '<img src="media/' + s.images[k] + '.jpg" alt="">';
+      return '<div class="col rise" style="--i:' + (i + 1) + '">' +
+        '<div class="tag"><div class="dot' + (fm ? ' fm' : '') + '"></div><b>' + brand + '</b>' + (who ? '<span>' + who + '</span>' : '') + '</div>' +
+        '<button type="button" class="frame' + (fm ? '' : ' test') + '" data-who="' + k + '" aria-label="Enlarge: ' + esc(s.alts[k]) + '">' +
+        media +
+        '<span class="enlarge">' + ICON_EXPAND + '</span></button></div>';
+    }).join('');
+    return '<div class="slide compare">' +
+      '<div class="head rise"><span class="num">' + n + ' of ' + COMPARE.length + '</span><h2>' + s.title + '</h2>' +
+      (s.clips ? '<button type="button" class="playall" aria-pressed="false">' + ICON_PLAY + '<span>Play all</span></button>' : '') + '</div>' +
+      '<div class="cols">' + cols + '</div></div>';
+  }
+
+  function scale() {
+    const slide = fit.firstElementChild;
+    if (!slide) return;
+    const cs = getComputedStyle(app);
+    const w = app.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const h = app.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const k = Math.max(0.05, Math.min(w / 1920, h / 1080));
+    fit.style.width = 1920 * k + 'px';
+    fit.style.height = 1080 * k + 'px';
+    slide.style.transform = 'scale(' + k + ')';
+  }
+
+  function videos() { return Array.from(fit.querySelectorAll('.frame video')); }
+
+  function setPlayAll(on) {
+    const b = fit.querySelector('.playall');
+    if (!b) return;
+    b.setAttribute('aria-pressed', String(on));
+    b.innerHTML = (on ? ICON_PAUSE : ICON_PLAY) + '<span>' + (on ? 'Pause all' : 'Play all') + '</span>';
+  }
+
+  function playAll() {
+    const vs = videos();
+    if (!vs.length) return;
+    const playing = vs.some(v => !v.paused);
+    if (playing) { vs.forEach(v => v.pause()); setPlayAll(false); return; }
+    vs.forEach(v => { try { v.currentTime = 0; } catch (e) {} v.play().catch(() => {}); });
+    setPlayAll(true);
+  }
+
+  function go(i, fromHash) {
+    i = Math.max(0, Math.min(SLIDES.length - 1, i));
+    closeLb();
+    videos().forEach(v => v.pause());
+    index = i;
+    const s = SLIDES[i];
+    fit.innerHTML = render(s);
+    const slide = fit.firstElementChild;
+    slide.classList.add('enter');
+    scale();
+    countEl.textContent = (i + 1) + ' / ' + SLIDES.length;
+    document.getElementById('prev').disabled = i === 0;
+    document.getElementById('next').disabled = i === SLIDES.length - 1;
+    if (!fromHash) {
+      const h = '#' + s.id;
+      if (location.hash !== h) history.replaceState(null, '', h);
+    }
+  }
+
+  function openLb(frame) {
+    const s = SLIDES[index];
+    const k = frame.dataset.who;
+    const src = frame.querySelector('video');
+    let [brand, who] = WHO[k];
+    if (k === 'drc' && s.test) { brand = s.test[0]; who = s.test[1]; }
+    lbTitle.innerHTML = esc(s.title) + ' · ' + brand + (who ? ' <span>' + who + '</span>' : '');
+    lastFocus = frame;
+    if (!src) {
+      lbVideo.hidden = true;
+      lbImg.hidden = false;
+      lbImg.src = frame.querySelector('img').src;
+      lbImg.alt = s.alts[k];
+      lb.hidden = false;
+      document.getElementById('lbClose').focus();
+      return;
+    }
+    lbVideo.hidden = false;
+    lbImg.hidden = true;
+    lbVideo.src = src.currentSrc || src.src;
+    lbVideo.poster = src.poster;
+    lbVideo.setAttribute('aria-label', s.alts[k]);
+    const t = src.currentTime;
+    lb.hidden = false;
+    lbVideo.addEventListener('loadedmetadata', function once() {
+      lbVideo.removeEventListener('loadedmetadata', once);
+      try { lbVideo.currentTime = t; } catch (e) {}
+      lbVideo.play().catch(() => {});
+    });
+    document.getElementById('lbClose').focus();
+  }
+
+  function closeLb() {
+    if (lb.hidden) return;
+    lbVideo.pause();
+    lbVideo.removeAttribute('src');
+    lbVideo.load();
+    lbImg.removeAttribute('src');
+    lb.hidden = true;
+    if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
+  }
+
+  fit.addEventListener('click', e => {
+    const pa = e.target.closest('.playall');
+    if (pa) { playAll(); return; }
+    const fr = e.target.closest('.frame');
+    if (fr) openLb(fr);
+  });
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  document.getElementById('prev').addEventListener('click', () => go(index - 1));
+  document.getElementById('next').addEventListener('click', () => go(index + 1));
+  document.getElementById('fsBtn').addEventListener('click', () => {
+    if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); return; }
+    const p = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+    if (p && p.catch) p.catch(() => {});
+  });
+  document.addEventListener('fullscreenchange', () => {
+    app.classList.toggle('full', !!document.fullscreenElement);
+    scale();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!lb.hidden) {
+      if (e.key === 'Escape') { e.preventDefault(); closeLb(); }
+      return;
+    }
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && tag !== 'button')) { e.preventDefault(); go(index + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(index - 1); }
+    else if (e.key === 'p' || e.key === 'P') { playAll(); }
+    else if (e.key === 'f' || e.key === 'F') { document.getElementById('fsBtn').click(); }
+    else if (e.key === 'Home') { go(0); }
+    else if (e.key === 'End') { go(SLIDES.length - 1); }
+  });
+
+  window.addEventListener('resize', scale);
+  window.addEventListener('hashchange', () => {
+    const i = SLIDES.findIndex(s => '#' + s.id === location.hash);
+    if (i >= 0 && i !== index) go(i, true);
+  });
+
+  const start = SLIDES.findIndex(s => '#' + s.id === location.hash);
+  go(start >= 0 ? start : 0, true);
+})();
+</script>
+</body>
+</html>
