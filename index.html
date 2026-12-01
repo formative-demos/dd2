@@ -96,6 +96,8 @@ body {
 .playall:hover { background: var(--navy); }
 .playall svg { width: 28px; height: 28px; fill: currentColor; }
 .cols { margin-top: 64px; display: grid; grid-template-columns: repeat(3, 600px); gap: 20px; }
+.cols.two { grid-template-columns: repeat(2, 910px); }
+.cols.two .frame { width: 910px; height: 620px; }
 .col { display: flex; flex-direction: column; gap: 20px; }
 .tag { display: flex; align-items: center; gap: 14px; font-size: 30px; }
 .tag .dot { width: 20px; height: 20px; border-radius: 10px; background: var(--ink-weak); }
@@ -284,6 +286,12 @@ body {
         student: 'A student in Formative types r + 6 ≥ 22 on the SC READY grade 6 to 8 keyboard, with the r key taken from the answer key',
         teacher: 'A teacher in Formative turns on the South Carolina state test numeric keyboard and picks Grade 8: numbers and symbols' },
       notes: 'Left is the keypad SC READY students use in grades 6 to 8 (from SC READY’s Online Tools Training).\n\nFormative now has the same keyboard, key for key and in the same places, on Numeric questions and math blanks. Students can only type what the keys allow.\n\nTeacher: one switch, “South Carolina state test numeric keyboard,” and a Version list by grade (numbers only, or numbers and symbols). Grades 3 to 5 get SC READY’s younger keypad (× instead of •, no negative key). Letter keys like r or x come from the answer key automatically.' },
+    { id: 'passages', title: 'Passages shown in pages',
+      clips: { drc: 'passage-pages-drc', student: 'passage-pages-student' },
+      alts: {
+        drc: 'SC READY grade 4 ELA practice test in DRC INSIGHT: the passage turns page by page, Page 2 of 6 to Page 4 of 6, beside its question',
+        student: 'A student in Formative reads a grade 4 story beside its questions and turns from Page 1 of 2 to Page 2 of 2 and back' },
+      notes: 'SC READY never scrolls a passage. It shows fixed pages with a page count, and students turn them like a book.\n\nFormative now does the same: the passage beside the questions shows as pages, with Previous, Next and “Page 1 / 2.” A page never ends partway through a line, and paragraph numbers stay with their paragraphs.\n\nThis is reading practice in the same format students will see on test day.' },
     { id: 'closing', kind: 'closing',
       notes: 'Good place to ask: which item types trip up your students the most on SC READY, and which of these would you want first?' },
   ];
@@ -315,7 +323,8 @@ body {
         '<p class="sub rise" style="--i:2">Which item types trip them up on test day, and which of these should come first</p></div>';
     }
     const n = COMPARE.indexOf(s) + 1;
-    const cols = ['drc', 'student', 'teacher'].map((k, i) => {
+    const keys = ['drc', 'student', 'teacher'].filter(k => (s.clips || s.images)[k]);
+    const cols = keys.map((k, i) => {
       const [brand0, who0, fm] = WHO[k];
       const brand = k === 'drc' && s.test ? s.test[0] : brand0;
       const who = k === 'drc' && s.test ? s.test[1] : who0;
@@ -331,7 +340,7 @@ body {
     return '<div class="slide compare">' +
       '<div class="head rise"><span class="num">' + n + ' of ' + COMPARE.length + '</span><h2>' + s.title + '</h2>' +
       (s.clips ? '<button type="button" class="playall" aria-pressed="false">' + ICON_PLAY + '<span>Play all</span></button>' : '') + '</div>' +
-      '<div class="cols">' + cols + '</div></div>';
+      '<div class="cols' + (keys.length === 2 ? ' two' : '') + '">' + cols + '</div></div>';
   }
 
   function scale() {
