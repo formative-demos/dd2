@@ -222,7 +222,8 @@ body {
 .pairs td { padding: 14px 32px 14px 0; border-bottom: 1px solid var(--line); }
 .pairs.full { width: 1664px; }
 .side .pairs { font-size: 24px; }
-.side .pairs th, .side .pairs td { padding-right: 20px; }
+.side .pairs th, .side .pairs td { padding-right: 16px; }
+.side .pairs td { white-space: nowrap; }
 .ok { color: #194e28; font-weight: 700; }
 .no { color: #a3161a; font-weight: 700; }
 .placeholder { margin-top: 64px; align-self: flex-start; font-size: 32px; font-weight: 600; color: var(--on-dark-weak); border: 3px dashed rgba(204, 223, 255, 0.5); border-radius: 20px; padding: 40px 56px; }
@@ -292,7 +293,7 @@ body {
       alt: 'The teacher opens Responses: the student scored 100 percent, with questions 1, 2 and 3 all correct',
       lead: 'The teacher’s Responses view, right after the student answered.',
       head: ['Answer key', 'Student typed', 'Setting', 'Scored'],
-      rows: [['x² + 2x + 1', '1 + 2x + x²', 'Algebraic Equivalence', 'ok'], ['y = 2x + 1', 'y = 1 + 2x', 'Algebraic Equivalence', 'ok'], ['3 cm', '3.0 cm', 'Basic Partial Match', 'ok']],
+      rows: [['x² + 2x + 1', '1 + 2x + x²', 'Algebraic<br>Equivalence', 'ok'], ['y = 2x + 1', 'y = 1 + 2x', 'Algebraic<br>Equivalence', 'ok'], ['3 cm', '3.0 cm', 'Basic Partial<br>Match', 'ok']],
       notes: 'This is the Responses view right after the recording. Be straight about the limit: an equation moved across the equals sign, such as y = 2x + 4 written as -2x + y = 4, has not been tested yet. If it is not accepted, add it as a second correct answer.' },
     { id: 'numeric-exact', kind: 'feature', eyebrow: 'NUMERIC ANSWER TYPES · EXACT', title: 'Exact: one right number',
       video: 'numeric-exact',
