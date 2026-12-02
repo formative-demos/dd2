@@ -241,7 +241,7 @@ body {
   <span class="count" id="count" aria-live="polite">1 / 10</span>
   <button type="button" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg></button>
   <button type="button" id="fsBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>Full screen</button>
-  <span class="hint">Arrows to move · P plays all · Click a video to enlarge</span>
+  <span class="hint">Arrows to move · P pauses or plays · Click a video to enlarge</span>
 </div>
 
 
@@ -546,6 +546,9 @@ body {
     const slide = fit.firstElementChild;
     slide.classList.add('enter');
     scale();
+    const vs = videos();
+    vs.forEach(v => v.play().catch(() => {}));
+    setPlayAll(vs.length > 0);
     countEl.textContent = (i + 1) + ' / ' + SLIDES.length;
     document.getElementById('prev').disabled = i === 0;
     document.getElementById('next').disabled = i === SLIDES.length - 1;
