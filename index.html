@@ -264,6 +264,7 @@ body {
     drc: ['SC READY', '', false],
     student: ['Formative', 'Student', true],
     teacher: ['Formative', 'Teacher', true],
+    admin: ['Formative', 'District admin', true],
   };
 
   const SLIDES = [
@@ -400,13 +401,12 @@ body {
         teacher: 'A teacher opens a Show your work question’s settings and turns on Required',
         student: 'A student tries to submit without showing work and sees Please answer the required question' },
       notes: 'For math, the work is the evidence. A required Show your work question can’t be skipped: the student can’t submit until they draw their work.' },
-    { id: 'ac-benchmark', kind: 'feature', eyebrow: 'BENCHMARK MODE · DISTRICT ADMIN', title: 'Keep a district benchmark’s questions secure',
-      video: 'ac-benchmark',
-      alt: 'An admin opens Common assessment settings, tags the test as a common assessment, turns on Tag as benchmark, then sets Secure exam browser mode to Required and Restrict to single device to On',
-      lead: 'Set once by an admin, for every teacher who assigns it.',
-      steps: ['Tag the test as a <b>common assessment</b>.', 'Turn on <b>Tag as benchmark</b>: teachers who aren’t admins can’t see the questions, print, or open results question by question.', '<b>Require</b> LockDown Browser and a single device.'],
-      note: 'Benchmark Mode is a School & District add-on.',
-      notes: 'This is how a district keeps its benchmark questions from getting out, and makes sure every class takes it the same secure way.' },
+    { id: 'ac-benchmark', title: 'Benchmark Mode: the questions stay with admins', nonum: true,
+      clips: { admin: 'ac-benchmark', teacher: 'bm-teacher' },
+      alts: {
+        admin: 'A district admin opens Common assessment settings, tags the test as a common assessment, turns on Tag as benchmark, then sets Secure exam browser mode to Required and Restrict to single device to On',
+        teacher: 'A teacher who is not an admin opens the benchmark: Your admin has hidden the contents of this formative, there is no Edit tab, and Print says Printing is disabled in benchmark mode' },
+      notes: 'Left: the admin sets it once on the common assessment. Right: what every other teacher gets. They can assign it and see scores, but can’t see the questions, print, or open results question by question. Benchmark Mode is a School & District add-on.' },
     { id: 'ac-more', kind: 'feature', eyebrow: 'AND MORE', title: 'More ways to keep a test fair',
       video: 'ac-more',
       alt: 'A teacher opens the assign settings and turns on Display questions in random order',
@@ -464,8 +464,8 @@ body {
       clips: { drc: 'keyboard-drc', student: 'keyboard-student', teacher: 'keyboard-teacher' },
       alts: {
         drc: 'SC READY grades 6 to 8 practice item in DRC INSIGHT: a student types r + 6 ≥ 22 on the keypad, with the letter r beside the numbers',
-        student: 'A student in Formative types r + 6 ≥ 22 on the SC READY grade 6 to 8 keyboard, with the r key taken from the answer key',
-        teacher: 'A teacher in Formative switches the South Carolina state test keyboard between Grade 4, Grade 6 and Grade 8 versions, and the preview shows each keypad' },
+        student: 'A student in Formative reads the Regina necklace question and types r + 6 ≥ 22 on the SC READY grade 6 to 8 keyboard, with the r key taken from the answer key',
+        teacher: 'A teacher in Formative opens the Regina question’s settings, turns on the South Carolina state test numeric keyboard, and picks Grade 8: numbers and symbols; the preview adds an r key from the answer key' },
       notes: 'Left is the keypad SC READY students use in grades 6 to 8 (from SC READY’s Online Tools Training).\n\nFormative now has the same keyboard, key for key and in the same places, on Numeric questions and math blanks. Students can only type what the keys allow.\n\nTeacher: one switch, “South Carolina state test numeric keyboard,” and a Version list by grade (numbers only, or numbers and symbols). Grades 3 to 5 get SC READY’s younger keypad (× instead of •, no negative key). Letter keys like r or x come from the answer key automatically.' },
     { id: 'passages', title: 'Passages shown in pages',
       clips: { drc: 'passage-pages-drc', student: 'passage-pages-student' },
@@ -539,7 +539,7 @@ body {
         '<p class="sub rise" style="--i:2">Which item types trip them up on test day, and which of these should come first</p></div>';
     }
     const n = COMPARE.indexOf(s) + 1;
-    const keys = ['drc', 'student', 'teacher'].filter(k => (s.clips || s.images)[k]);
+    const keys = ['drc', 'admin', 'student', 'teacher'].filter(k => (s.clips || s.images)[k]);
     const cols = keys.map((k, i) => {
       const [brand0, who0, fm] = WHO[k];
       const brand = k === 'drc' && s.test ? s.test[0] : brand0;
