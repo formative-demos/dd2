@@ -358,8 +358,62 @@ body {
       body: 'The ruler shows inches and centimeters. A number line tool sits in the same menu.',
       notes: 'Recorded in the student preview. The ruler and protractor are tools for measuring; only the student’s drawing is saved with the answer.' },
     { id: 'anti-cheat', kind: 'section', kicker: 'SECTION 2', title: 'Anti-cheat',
-      placeholder: 'Placeholder: slides coming soon',
-      notes: 'Placeholder for the anti-cheat section.' },
+      sub: 'What Formative adds on top of LockDown Browser, plus checks that work in any browser',
+      notes: 'You know what LockDown Browser looks like. This section is what Formative wraps around it, and the checks that need no LockDown at all.' },
+    { id: 'ac-lockdown', kind: 'feature', eyebrow: 'LOCKDOWN BROWSER · TEACHER SETUP', title: 'LockDown Browser and test security in one place',
+      video: 'ac-lockdown',
+      alt: 'A teacher opens Assign settings, turns on Secure exam browser mode, sets a quit password with Auto-pause and Release students after submission on, turns on Restrict to single device and Require password to enter, and types the password ROCKET',
+      lead: 'All in the assign settings.',
+      steps: ['<b>Secure exam browser mode</b>: students must open the test in LockDown Browser.', '<b>Auto-pause</b> is on: a student who leaves the test is paused until you resume them.', 'Add a <b>quit password</b>, and release students once they submit.', '<b>Restrict to single device</b> and <b>Require password to enter</b>.'],
+      note: 'LockDown Browser is a School & District add-on.',
+      notes: 'Everything a teacher needs is in one section of the assign settings. Auto-pause comes on by default when LockDown is on.' },
+    { id: 'ac-alerts', kind: 'feature', eyebrow: 'LOCKDOWN BROWSER · WHAT THE TEACHER SEES', title: 'Every swipe-away is flagged, paused and logged',
+      video: 'ac-alerts',
+      alt: 'The Status panel for one student: Session paused with 3 exit attempts and a Resume button, an Overlapping sessions warning with Invalidate sessions, a session timeline, and the device and browser for each session',
+      lead: 'The Status panel for one student.',
+      steps: ['<b>Session paused</b> after 3 exit attempts. One click resumes them.', '<b>Overlapping sessions</b>: a second browser opened while the first was active.', 'A <b>timeline</b> of each session, with its device, browser and times.'],
+      body: 'Formative’s real panel, shown with sample data.',
+      notes: 'Each flag is for review, not proof of cheating. Invalidate sessions logs the student out of every session but the newest.' },
+    { id: 'ac-device', kind: 'feature', eyebrow: 'SINGLE DEVICE', title: 'A second device has to ask the teacher first',
+      video: 'ac-device',
+      alt: 'A request for control from a second device: the teacher sees the controlling session and the requesting session, with Reject and Grant control, a session timeline and an activity log',
+      lead: 'With Restrict to single device on.',
+      steps: ['The student opens the test on another device and requests control.', 'The teacher sees both sessions and picks <b>Grant control</b> or <b>Reject</b>.', 'An activity log records every handoff.'],
+      body: 'Formative’s real panel, shown with sample data.',
+      notes: 'A restart or a logout can also set off a request, so not every request is cheating.' },
+    { id: 'ac-password', kind: 'feature', eyebrow: 'ENTRY PASSWORD · STUDENT VIEW', title: 'No password, no test',
+      video: 'ac-password',
+      alt: 'A student opens the test, sees Password required, types the password and opens the test',
+      lead: 'Share the password in the room when it’s time to start.',
+      steps: ['Turn on <b>Require password to enter</b> and type a password.', 'Students can’t open the test until they enter it.'],
+      note: 'Works in any browser. Paid Teacher or School & District.',
+      notes: 'Teachers can change the password at any time, for example after everyone in the room has started.' },
+    { id: 'ac-paste', title: 'Copy-and-paste alerts', nonum: true,
+      clips: { student: 'ac-paste-student', teacher: 'ac-paste-teacher' },
+      alts: {
+        student: 'A student copies the question’s own words and pastes them into the answer box',
+        teacher: 'The teacher opens that answer in Responses: This response includes copy & pasted parts, and Details shows the pasted text' },
+      notes: 'On automatically for Short answer, Free response and Numeric. The alert never changes the score, and the teacher can see exactly what was pasted.' },
+    { id: 'ac-required', title: 'Require students to show their work', nonum: true,
+      clips: { teacher: 'ac-required-teacher', student: 'ac-required-student' },
+      alts: {
+        teacher: 'A teacher opens a Show your work question’s settings and turns on Required',
+        student: 'A student tries to submit without showing work and sees Please answer the required question' },
+      notes: 'For math, the work is the evidence. A required Show your work question can’t be skipped: the student can’t submit until they draw their work.' },
+    { id: 'ac-benchmark', kind: 'feature', eyebrow: 'BENCHMARK MODE · DISTRICT ADMIN', title: 'Keep a district benchmark’s questions secure',
+      video: 'ac-benchmark',
+      alt: 'An admin opens Common assessment settings, tags the test as a common assessment, turns on Tag as benchmark, then sets Secure exam browser mode to Required and Restrict to single device to On',
+      lead: 'Set once by an admin, for every teacher who assigns it.',
+      steps: ['Tag the test as a <b>common assessment</b>.', 'Turn on <b>Tag as benchmark</b>: teachers who aren’t admins can’t see the questions, print, or open results question by question.', '<b>Require</b> LockDown Browser and a single device.'],
+      note: 'Benchmark Mode is a School & District add-on.',
+      notes: 'This is how a district keeps its benchmark questions from getting out, and makes sure every class takes it the same secure way.' },
+    { id: 'ac-more', kind: 'feature', eyebrow: 'AND MORE', title: 'More ways to keep a test fair',
+      video: 'ac-more',
+      alt: 'A teacher opens the assign settings and turns on Display questions in random order',
+      lead: 'Also in the assign settings.',
+      steps: ['Questions and answer choices in <b>random order</b> for each student.', '<b>Time limits</b> that submit automatically.', '<b>Restrict return</b> to earlier sections.', 'Hide scores and answers until the test closes.'],
+      body: 'Teachers can also lock a class so no one new can join.',
+      notes: 'These are all per assignment, or locked by an admin on a common assessment.' },
     { id: 'state-test', kind: 'section', kicker: 'SECTION 3', title: 'Creating a more state-test like experience',
       sub: 'What students see on SC READY, side by side with what they’ll practice on in Formative',
       pill: 'Early preview',
@@ -426,7 +480,7 @@ body {
         student: 'A student in Formative with the SC READY look turns on Line Guide and read-aloud Starting points from the toolbar, goes to the next question, flags it, then opens the Review page' },
       notes: 'Students practice in the same screen they will see on test day.\n\nSame layout as SC READY: the test name and student at the top, a navy bar with the Question menu (passages, then every question number), big back and next arrows, then the testing tools in the same spot: Notepad, Line Guide and Masking in one box, and read-aloud (Stop, Starting points, Pause) in a second box, like SC READY’s oral administration. Flag and Review sit on the right.\n\nReview lists what is unanswered and flagged, links back to any question, and End Test submits. Passages page the way SC READY’s do.\n\nIt works on any Formative assessment shown one question at a time.' },
   ];
-  const COMPARE = SLIDES.filter(s => s.clips || s.images);
+  const COMPARE = SLIDES.filter(s => (s.clips || s.images) && !s.nonum);
 
   const app = document.getElementById('app');
   const fit = document.getElementById('fit');
@@ -500,7 +554,7 @@ body {
         '<span class="enlarge">' + ICON_EXPAND + '</span></button></div>';
     }).join('');
     return '<div class="slide compare">' +
-      '<div class="head rise"><span class="num">' + n + ' of ' + COMPARE.length + '</span><h2>' + s.title + '</h2>' +
+      '<div class="head rise">' + (s.nonum ? '' : '<span class="num">' + n + ' of ' + COMPARE.length + '</span>') + '<h2>' + s.title + '</h2>' +
       (s.clips ? '<button type="button" class="playall" aria-pressed="false">' + ICON_PLAY + '<span>Play all</span></button>' : '') + '</div>' +
       '<div class="cols' + (keys.length === 2 ? ' two' : '') + '">' + cols + '</div></div>';
   }
